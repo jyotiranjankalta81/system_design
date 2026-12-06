@@ -597,11 +597,15 @@ public class NotificationFramework {
         }
 
         public List<CompletableFuture<DeliveryReceipt>> reprocessAll(NotificationDispatcher dispatcher) {
-            List<CompletableFuture<DeliveryReceipt>> futures = new ArrayList<>();
+            List<DeadLetterEntry> batch = new ArrayList<>();
             DeadLetterEntry entry;
             while ((entry = entries.pollFirst()) != null) {
+                batch.add(entry);
+            }
+            List<CompletableFuture<DeliveryReceipt>> futures = new ArrayList<>(batch.size());
+            for (DeadLetterEntry item : batch) {
                 // Create fresh request with a new idempotency key for replay so DLQ replay isn't blocked
-                NotificationRequest orig = entry.request();
+                NotificationRequest orig = item.request();
                 NotificationRequest replay = new NotificationRequest(
                         orig.idempotencyKey() + "-replay-" + UUID.randomUUID(),
                         orig.userId(),

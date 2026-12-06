@@ -1209,6 +1209,8 @@ def run_tests() -> None:
     engine.ingest_batch(
         b"dup_bank_file",
         [
+            NormalizedRecord("l_777", SourceType.LEDGER, "order_777", TxType.CAPTURE, 3000, 0, 3000, "USD", t0, correlation_ref="order_777"),
+            NormalizedRecord("p_777", SourceType.PSP, "order_777", TxType.CAPTURE, 3000, 0, 3000, "USD", t0, correlation_ref="order_777"),
             NormalizedRecord("b_dup_1", SourceType.BANK, "wire_dup_1", TxType.CAPTURE, 3000, 0, 3000, "USD", t0, correlation_ref="order_777"),
             NormalizedRecord("b_dup_2", SourceType.BANK, "wire_dup_2", TxType.CAPTURE, 3000, 0, 3000, "USD", t0 + 10, correlation_ref="order_777"),
         ],

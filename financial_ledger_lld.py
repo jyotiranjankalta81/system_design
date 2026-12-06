@@ -576,7 +576,7 @@ class LedgerEngine:
             entry_type=EntryType.STANDARD,
             status=EntryStatus.POSTED,
             hold_parent_entry_id=hold_entry_id,
-            force_exact_accounts=True,
+            force_exact_accounts=(capture_legs is None),
         )
 
     def void_hold(self, hold_entry_id: str, idempotency_key: str, reason: str = "Hold voided") -> JournalEntry:

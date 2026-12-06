@@ -505,6 +505,7 @@ def run_tests() -> None:
 
     # Extra flood requests hit local RAM circuit breaker without probing shards!
     probes_before = svc.gate.shard_probe_calls
+    cb_before = svc.gate.circuit_breaker_blocks
     for j in range(10):
         try:
             svc.claim(f"late_{j}", token, f"late-k-{j}")
@@ -512,7 +513,7 @@ def run_tests() -> None:
         except SoldOutError:
             pass
     assert svc.gate.shard_probe_calls == probes_before
-    assert svc.gate.circuit_breaker_blocks == 10
+    assert svc.gate.circuit_breaker_blocks == cb_before + 10
 
     # Test 4: Unpaid Claim Expiry Recycles Stock Back to Pool ("Second-Wave Drop")
     svc.drain_orders()
